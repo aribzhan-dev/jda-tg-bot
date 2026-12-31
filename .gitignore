@@ -1,0 +1,51 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+secrets/
+
+# Python environments, caches and build output
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local databases, backups and survey exports
+pg17/
+pgdata/
+.s.PGSQL.*
+*.db
+*.sqlite*
+*.dump
+*.sql.gz
+backups/
+exports/
+reports/
+logs/
+*.log
+*.pid
+help_text.json
+
+# Editor and operating system files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
