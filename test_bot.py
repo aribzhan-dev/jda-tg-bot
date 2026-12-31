@@ -120,6 +120,14 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             url()
 
+    @patch.dict('os.environ', {'DB_PATH':'/var/run/postgresql','JDA_PG_PORT':'5432'}, clear=True)
+    def test_native_pg(self):
+        from local_db import url, managed
+        self.assertFalse(managed())
+        self.assertEqual(url().query['port'], '5432')
+        self.assertEqual(url().query['host'], '/var/run/postgresql')
+        self.assertEqual((url().username,url().database), ('jda_app','jda_bot'))
+
     @patch('bot.telegram')
     def test_telegram(self, api):
         msg = {'chat':{'type':'private','id':100},'message_id':1,'text':'/start'}

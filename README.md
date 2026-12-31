@@ -57,3 +57,5 @@ Shu Mac’da Python 3.13 va paketlar tayyor. Boshqa Mac’da PostgreSQL 17 (/Lib
 ## Server
 
 Linux va Docker uchun [DEPLOY.md](DEPLOY.md) qo‘llanmasidan foydalaning.
+
+Mavjud PostgreSQL 17 bilan Ubuntu server uchun [UBUNTU.md](UBUNTU.md) yo‘riqnomasini tanlang.

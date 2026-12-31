@@ -220,7 +220,8 @@ def handle(update, store=None):
 
 
 def main():
-    load_env()
+    if not os.getenv('JDA_SYSTEMD'):
+        load_env()
     if not os.getenv('BOT_TOKEN'):
         raise SystemExit('Заполните BOT_TOKEN в .env · .env файлына BOT_TOKEN енгізіңіз')
     if not os.getenv('GEMINI_API_KEY'):

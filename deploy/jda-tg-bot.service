@@ -1,0 +1,28 @@
+[Unit]
+Description=JDA Telegram questionnaire bot
+After=network-online.target postgresql@17-main.service
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=4
+
+[Service]
+Type=simple
+User=jda_app
+Group=jda_app
+WorkingDirectory=/srv/jda-tg-bot
+EnvironmentFile=/etc/jda-tg-bot.env
+Environment=DB_PATH=/var/run/postgresql JDA_PG_PORT=5432 JDA_SYSTEMD=1
+ExecStart=/srv/jda-tg-bot/.venv/bin/python -B -u /srv/jda-tg-bot/bot.py
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+MemoryMax=160M
+CPUQuota=35%
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target

@@ -17,8 +17,12 @@ def url():
     host = Path(os.getenv('DB_PATH') or ROOT).expanduser()
     if not host.is_absolute() or ',' in str(host):
         raise ValueError('DB_PATH must point to a local PostgreSQL socket directory')
+    # Set only in the native server unit. Docker and macOS retain 55432.
+    port = int(os.environ.get('JDA_PG_PORT', PORT))
+    if not 1 <= port <= 65535:
+        raise ValueError('Invalid PostgreSQL port')
     return URL.create('postgresql+psycopg2', username='jda_app', database='jda_bot',
-                      query={'host':str(host), 'port':str(PORT)})
+                      query={'host':str(host), 'port':str(port)})
 
 
 def managed():
