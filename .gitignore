@@ -49,3 +49,6 @@ help_text.json
 .vscode/
 *.swp
 *~
+
+# Host-only server configuration
+server.env

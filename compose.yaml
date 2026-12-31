@@ -1,0 +1,54 @@
+name: jda-anketa
+x-log: &log
+  driver: local
+  options:
+    max-size: 5m
+    max-file: "3"
+services:
+  db:
+    build: ./deploy
+    network_mode: none
+    restart: unless-stopped
+    stop_grace_period: 60s
+    cpus: 0.50
+    mem_limit: 256m
+    pids_limit: 80
+    logging: *log
+    environment:
+      POSTGRES_INITDB_ARGS: "--auth-local=peer --auth-host=reject"
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        export POSTGRES_PASSWORD="$$(cat /proc/sys/kernel/random/uuid)"
+        exec docker-entrypoint.sh postgres -c listen_addresses= -p 55432 -c shared_buffers=32MB -c max_connections=20 -c log_min_error_statement=panic
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "grep -qx postgres /proc/1/comm && gosu postgres psql -X -p 55432 -d jda_bot -Atc 'select 1'"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  bot:
+    build: .
+    restart: unless-stopped
+    cpus: 0.35
+    mem_limit: 160m
+    pids_limit: 32
+    logging: *log
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:?BOT_TOKEN required}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?GEMINI_API_KEY required}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      DB_PATH: /var/run/postgresql
+    volumes:
+      - socket:/var/run/postgresql:ro
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:
+  socket:

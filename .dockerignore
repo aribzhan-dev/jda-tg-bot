@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements.txt
+!bot.py
+!advice.py
+!gemini_help.py
+!settings.py
+!storage.py
+!survey.py
+!local_db.py
+!migrations/
+!migrations/env.py
+!migrations/versions/
+!migrations/versions/*.py

@@ -53,3 +53,7 @@ Shu Mac’da Python 3.13 va paketlar tayyor. Boshqa Mac’da PostgreSQL 17 (/Lib
 ## Test
 
 `python3 -m unittest -v` tarmoqsiz ishlaydi. Standart server yoqilgan bo‘lsa, `JDA_DB_TEST=1 python3 -m unittest -v` PostgreSQL testlarini ham bajaradi. Testlar Gemini va Telegram javoblarini simulyatsiya qiladi.
+
+## Server
+
+Linux va Docker uchun [DEPLOY.md](DEPLOY.md) qo‘llanmasidan foydalaning.
