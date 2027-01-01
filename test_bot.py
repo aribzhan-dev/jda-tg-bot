@@ -35,22 +35,24 @@ class Tests(unittest.TestCase):
             self.assertEqual(text,'AI reply')
             generate.assert_called_with(s.answers,s.lang)
 
-    def test_birth_order_removed(self):
-        self.assertNotIn('10b', bot.questions)
-        self.assertEqual(list(bot.questions)[7:9], ['10a','11'])
+    def test_fasting_removed(self):
+        self.assertNotIn('9', questions)
         for language in ('ru','kk'):
-            s = bot.Survey()
-            s.step(language)
-            s.step('begin')
+            s = start(language)
             s.step(typed='24')
             s.step('1')
-            for _ in range(5):
+            for _ in range(3):
                 s.step('skip')
-            self.assertEqual(s.stage,'10a')
+            self.assertEqual(s.stage,'10')
+            s.step('skip')
             s.step(typed='2')
+            self.assertEqual(s.stage,'10b')
+            s.step(typed='3')
+            self.assertEqual(s.stage,'10b')
+            s.step(typed='1')
             self.assertEqual(s.stage,'11')
             s.step('back')
-            self.assertEqual(s.stage,'10a')
+            self.assertEqual(s.stage,'10b')
 
     def test_navigation(self):
         s = start()

@@ -89,6 +89,8 @@ class Survey:
     def bounds(self):
         if self.stage == '3':
             return 18, 120
+        if self.stage == '10b':
+            return 1, self.answers.get('10a') or 100
         if self.stage == '10a':
             return 1, 100
         if self.stage in ('12','13','14') and self.answers.get('11') is not None:
