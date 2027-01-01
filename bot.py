@@ -89,8 +89,8 @@ class Survey:
     def bounds(self):
         if self.stage == '3':
             return 18, 120
-        if self.stage.startswith('10'):
-            return 1, self.answers.get('10a') or 100
+        if self.stage == '10a':
+            return 1, 100
         if self.stage in ('12','13','14') and self.answers.get('11') is not None:
             return 0, self.answers['11'] - sum(self.answers.get(k) or 0 for k in ('12','13','14'))
         return 0, 100
@@ -168,6 +168,14 @@ def handle(update, store=None):
     session = sessions.get(uid)
     if store and session is None:
         session = store.load(uid, Survey())
+        # A draft may still be waiting for a question removed in a new release.
+        if session and session.stage not in questions and session.stage != 'finish':
+            session.stage = session.next_key()
+            session.picks.clear()
+            session.touch()
+            store.save(uid, session)
+            if not typed.startswith('/'):
+                typed = '/resume'
     if cb:
         token, _, action = cb.get('data','').partition(':')
         valid = session and token == session.token

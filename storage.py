@@ -56,6 +56,7 @@ class Store:
             s.stage, s.lang, s.token, s.picks = row.stage,row.lang,row.token,set(row.picks)
             s.answers = dict(db.execute(text("""SELECT question_id,value FROM answers
                 WHERE survey_id=:sid ORDER BY position"""),dict(sid=row.id)).all())
+            s.answers = {k: v for k, v in s.answers.items() if k in questions}
             return s
 
     def last(self, uid):

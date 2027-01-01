@@ -76,3 +76,16 @@ class DatabaseTests(unittest.TestCase):
                  WHERE user_id=(SELECT id FROM users WHERE telegram_id=:uid)"""),dict(uid=self.uid))
         self.db.expire()
         self.assertIsNone(self.db.load(self.uid,bot.Survey()))
+
+    def test_removed_question_draft(self):
+        self.begin()
+        draft = self.db.load(self.uid, bot.Survey())
+        draft.stage = 'retired'
+        draft.picks = {1}
+        self.db.save(self.uid, draft)
+        self.send('2')
+        updated = self.db.load(self.uid, bot.Survey())
+        self.assertEqual(updated.stage, '4')
+        self.assertEqual(updated.answers, {'3': 24})
+        self.assertEqual(updated.picks, set())
+        self.assertNotEqual(updated.token, draft.token)
